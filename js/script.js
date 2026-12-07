@@ -1,10 +1,14 @@
 // Animação de entrada ao rolar a página
 (function () {
   var items = document.querySelectorAll('.reveal');
-  if (!('IntersectionObserver' in window)) {
+  if (!items.length) return;
+
+  var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (prefersReduced || !('IntersectionObserver' in window)) {
     items.forEach(function (el) { el.classList.add('in'); });
     return;
   }
+
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) {
       if (e.isIntersecting) {
@@ -12,6 +16,7 @@
         io.unobserve(e.target);
       }
     });
-  }, { threshold: 0.15 });
+  }, { threshold: 0.12 });
+
   items.forEach(function (el) { io.observe(el); });
 })();
